@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our One Year ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#ffe6ea;
+  overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation: float 8s linear infinite;
+  opacity:0.6;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh);}
+}
+
+/* page styling */
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px;
+  animation:fade 1s;
+}
+
+.active{
+  display:flex;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+h1{
+  color:#c9184a;
+  font-size:32px;
+}
+
+p{
+  font-size:20px;
+  line-height:1.6;
+  color:#6a040f;
+  max-width:800px;
+}
+
+button{
+  margin-top:40px;
+  padding:12px 30px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:16px;
+}
+button:hover{
+  background:#c9184a;
+}
+
+.gift{
+  font-size:70px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.gift:hover{
+  transform:scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- page 1 -->
+<div class="page active">
+  <h1>happy 1 year relationship anniversary mr.idiot❤️</h1>
+  <p>
+    one year with you… and it still feels like yesterday when everything started.
+    thank you for being my comfort, my happiness and my safe place.
+    now click the gift and see what i made for you.
+  </p>
+  <div class="gift" onclick="nextPage()">🎁</div>
+</div>
+
+<!-- page 2 -->
+<div class="page">
+  <h1>our journey 💕</h1>
+  <p>
+    our journey started with simple conversations and small smiles.
+    slowly those talks turned into late night messages, random laughs,
+    silly fights and deep emotional moments.
+    unmm sometime i really feel that you don't love me anymore and sometimes i feel that you are the only one who loves me but through all those ups and downs,             
+    we grew together, understood each other,and sometimes i feel like i'm nthng to you and sometimes i feel like you are the only one i have unmmm i'm so confused so much confused anyways i know u love me...
+    i know we learned how to handle things side by side.
+    every memory we created became a special part of my heart.
+    this journey with you is my favorite story.
+  </p>
+  <button onclick="nextPage()">next page</button>
+</div>
+
+<!-- page 3 -->
+<div class="page">
+  <h1>what this year meant to me</h1>
+  <p>
+    this one year has taught me patience, love and understanding.
+    you showed me what it feels like to be cared for and valued.
+    even in our misunderstandings, we chose to stay.
+    and that means everything to me.
+    you are not just my boyfriend,
+    you are my best friend and my biggest support.
+  </p>
+  <button onclick="nextPage()">next page</button>
+</div>
+
+<!-- page 4 -->
+<div class="page">
+  <h1>a little love letter 💌</h1>
+  <p>
+    i just want you to know how important you are in my life.
+    you make ordinary days special.
+    your smile fixes my mood.
+    your voice calms my heart.
+    thank you for loving me the way you do.
+    i am so lucky to have you.
+  </p>
+  <button onclick="nextPage()">next page</button>
+</div>
+
+<!-- page 5 -->
+<div class="page">
+  <h1>my promises 🌹</h1>
+  <p>
+    i promise to stand with you in tough times.
+    i promise to celebrate your happiness like my own.
+    i promise to listen, to understand,
+    and to never give up on us.
+    no matter what happens,
+    i will always choose you.
+  </p>
+  <button onclick="nextPage()">next page</button>
+</div>
+
+<!-- final page -->
+<div class="page">
+  <h1>i love uh babbbee ❤️</h1>
+  <p>
+    thank you for this beautiful one year.
+    i am excited for all the years ahead with you.
+    forever with you feels just right.
+  </p>
+</div>
+
+<script>
+let current=0;
+let pages=document.querySelectorAll(".page");
+
+function nextPage(){
+  pages[current].classList.remove("active");
+  current++;
+  if(current < pages.length){
+    pages[current].classList.add("active");
+  }
+}
+
+/* floating hearts */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},500);
+</script>
+
+</body>
+</html>
